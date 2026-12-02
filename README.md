@@ -59,7 +59,7 @@ Comparison sources:
 
 `python verify_smooth.py` checks the n = 21..30 sets in a few seconds with Bohman's smooth-vector criterion (EJC 5 (1998) #R3, Lemma 1.1), since enumerating 2^30 subset sums is too slow in Python. The n = 21..26 sets were also checked by direct enumeration (a bitset of all subset sums) and by a meet-in-the-middle check, and all ten by a separate exact chain-criterion program.
 
-## New bounds for n = 26..40 (third seed)
+## New bounds for n = 26..40 (third seed; superseded by the fourth seed below)
 
 A third seed, 0, 312, 472, 530, 552, 559, 568, 588, 624, 632, 696, continued greedily up to n = 26 and then by the Conway–Guy/Bohman-style rule u(j+1) = 2u(j) − u(j−r), gives smaller sets for every n from 26 to 40:
 
@@ -84,3 +84,29 @@ A third seed, 0, 312, 472, 530, 552, 559, 568, 588, 624, 632, 696, continued gre
 The sets are in [`sets26-40-v2.txt`](sets26-40-v2.txt); `python verify_smooth.py sets26-40-v2.txt` checks them, and they were also checked with a separate exact chain-criterion program (n = 26 also by full enumeration). The comparison columns use the same sources as above.
 
 A second, independent check: `python verify_signed.py sets26-40-v2.txt` writes each element as a = M - w and searches, for every k, for a nonzero signed combination with sum k*M - sum c_i w_i = 0 (all 15 sets pass, about 12 minutes in total).
+
+## Improved bounds for n = 26..40 (fourth seed; supersedes the third-seed table)
+
+The seed 0, 294, 454, 534, 550, 570, 579, 588, 606, 614, 678, continued greedily up to n = 26 and then by the rule u(j+1) = 2u(j) − u(j−r), gives smaller sets than the third seed for every n from 26 to 40:
+
+| n | Conway–Guy | best Lunnon/Bohman family | chain C (v2) | chain D (v3) |
+|----|------:|------:|------:|------:|
+| 26 | 16554194 | 15816725 | 15505166 | **15483154** |
+| 27 | 32973536 | 31501023 | 30750213 | **30706585** |
+| 28 | 65679652 | 62741841 | 60989575 | **60903067** |
+| 29 | 130828948 | 124967921 | 121468299 | **121296031** |
+| 30 | 261127540 | 248913254 | 241933046 | **241589954** |
+| 31 | 521203175 | 495798836 | 481877138 | **481193790** |
+| 32 | 1040311347 | 987576672 | 959811020 | **958449928** |
+| 33 | 2076449993 | 1967178768 | 1911803184 | **1909092108** |
+| 34 | 4144588885 | 3926382960 | 3808101202 | **3802701062** |
+| 35 | 8272623576 | 7836949195 | 7585452191 | **7574695539** |
+| 36 | 16512273616 | 15642397367 | 15140154169 | **15118684493** |
+| 37 | 32958867580 | 31222052893 | 30219318763 | **30176465919** |
+| 38 | 65852055508 | 62319137865 | 60317169227 | **60231635807** |
+| 39 | 131573282068 | 124389362476 | 120392405408 | **120221681660** |
+| 40 | 262885436596 | 248282926116 | 240302933678 | **239962169530** |
+
+The sets are in [`sets26-40-v3.txt`](sets26-40-v3.txt); `python verify_smooth.py sets26-40-v3.txt` checks them. They were also checked with a separate exact chain-criterion program.
+
+Also checked independently with `python verify_signed.py sets26-40-v3.txt` (all 15 pass).
